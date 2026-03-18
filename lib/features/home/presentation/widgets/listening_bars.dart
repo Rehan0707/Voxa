@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
 
 class ListeningBars extends StatefulWidget {
   const ListeningBars({
@@ -46,27 +46,30 @@ class _ListeningBarsState extends State<ListeningBars>
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 36,
+      height: 40,
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, _) {
           return Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(5, (index) {
+            children: List.generate(12, (index) {
               final wave =
-                  math.sin((_controller.value * 2 * math.pi) + (index * 0.7));
-              final height = widget.isActive ? 10 + ((wave + 1) * 10) : 10.0;
+                  math.sin((_controller.value * 2 * math.pi) + (index * 0.5));
+              final height = widget.isActive ? 12 + ((wave + 1) * 14) : 10.0;
 
               return AnimatedContainer(
-                duration: const Duration(milliseconds: 160),
-                width: 6,
+                duration: const Duration(milliseconds: 150),
+                width: 4,
                 height: height,
-                margin: const EdgeInsets.symmetric(horizontal: 4),
+                margin: const EdgeInsets.symmetric(horizontal: 2.5),
                 decoration: BoxDecoration(
-                  color: Color.lerp(
-                    const Color(0xFF5D6B7C),
-                    const Color(0xFF8BE9FD),
-                    widget.isActive ? 0.9 : 0.2,
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      AppTheme.primaryGreenLight.withOpacity(widget.isActive ? 1.0 : 0.3),
+                      AppTheme.primaryGreen.withOpacity(widget.isActive ? 1.0 : 0.3),
+                    ],
                   ),
                   borderRadius: BorderRadius.circular(100),
                 ),
@@ -78,3 +81,4 @@ class _ListeningBarsState extends State<ListeningBars>
     );
   }
 }
+
