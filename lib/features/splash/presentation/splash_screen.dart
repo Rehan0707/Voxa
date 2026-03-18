@@ -1,8 +1,8 @@
+import 'package:flutter/material.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
-
-import '../../../core/constants/app_constants.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/voxa_logo.dart';
 import '../../home/presentation/home_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,22 +13,17 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Timer? _timer;
-
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(milliseconds: 1800), () {
-      if (!mounted) {
-        return;
-      }
-
+    Timer(const Duration(milliseconds: 2500), () {
+      if (!mounted) return;
       Navigator.of(context).pushReplacement(
         PageRouteBuilder(
+          transitionDuration: const Duration(milliseconds: 600),
           pageBuilder: (context, animation, secondaryAnimation) =>
               const HomeScreen(),
-          transitionsBuilder:
-              (context, animation, secondaryAnimation, child) {
+          transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return FadeTransition(opacity: animation, child: child);
           },
         ),
@@ -37,50 +32,27 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: DecoratedBox(
+      body: Container(
+        width: double.infinity,
+        height: double.infinity,
         decoration: const BoxDecoration(
           gradient: RadialGradient(
-            center: Alignment.topCenter,
-            radius: 1.3,
+            center: Alignment.center,
+            radius: 1.2,
             colors: [
-              Color(0xFF172131),
-              Color(0xFF07090D),
-              Color(0xFF040507),
+              Color(0xFF1E293B),
+              Color(0xFF0F172A),
+              Color(0xFF020617),
             ],
           ),
         ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: const [
-              Text(
-                AppConstants.appName,
-                style: TextStyle(
-                  fontSize: 42,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -1.4,
-                ),
-              ),
-              SizedBox(height: 12),
-              Text(
-                AppConstants.tagline,
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Color(0xFF98A6BA),
-                ),
-              ),
-            ],
-          ),
+        child: const Center(
+          child: VoxaLogo(size: 160),
         ),
       ),
     );
   }
 }
+

@@ -1,59 +1,99 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
+  static const Color primaryGreen = Color(0xFF10B981);
+  static const Color primaryGreenLight = Color(0xFF34D399);
+  static const Color darkBg = Color(0xFF0F172A);
+  static const Color darkSurface = Color(0xFF1E293B);
+  static const Color lightBg = Color(0xFFF8FAFC);
+  static const Color lightSurface = Colors.white;
+
   static ThemeData get darkTheme {
-    const background = Color(0xFF06080C);
-    const surface = Color(0xFF121722);
-    const surfaceAlt = Color(0xFF191F2C);
-    const accent = Color(0xFF8BE9FD);
-    const accentSoft = Color(0xFF4DA3FF);
-    const textPrimary = Color(0xFFF5F7FB);
-    const textSecondary = Color(0xFF9CA9BE);
-
-    final base = ThemeData.dark(useMaterial3: true);
-
-    return base.copyWith(
-      scaffoldBackgroundColor: background,
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: darkBg,
       colorScheme: const ColorScheme.dark(
-        primary: accent,
-        secondary: accentSoft,
-        surface: surface,
-        onPrimary: background,
-        onSecondary: textPrimary,
-        onSurface: textPrimary,
+        primary: primaryGreen,
+        secondary: primaryGreenLight,
+        surface: darkSurface,
       ),
-      textTheme: base.textTheme.apply(
-        bodyColor: textPrimary,
-        displayColor: textPrimary,
+      textTheme: const TextTheme(
+        headlineLarge: TextStyle(
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+          letterSpacing: -0.5,
+          color: Colors.white,
+        ),
+        bodyLarge: TextStyle(fontSize: 16, color: Colors.white),
+        bodyMedium: TextStyle(fontSize: 14, color: Colors.white70),
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        foregroundColor: textPrimary,
-        centerTitle: false,
+        centerTitle: true,
       ),
-      cardTheme: CardThemeData(
-        color: surface.withValues(alpha: 0.78),
+      cardTheme: CardTheme(
+        color: darkSurface,
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(28),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryGreen,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(double.infinity, 56),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: surfaceAlt,
-        labelStyle: const TextStyle(color: textSecondary),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide.none,
-        ),
+    );
+  }
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: lightBg,
+      colorScheme: const ColorScheme.light(
+        primary: primaryGreen,
+        secondary: primaryGreenLight,
+        surface: lightSurface,
       ),
-      chipTheme: base.chipTheme.copyWith(
-        backgroundColor: surfaceAlt,
-        side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
-        labelStyle: const TextStyle(color: textPrimary),
+      textTheme: const TextTheme(
+        headlineLarge: TextStyle(
+          fontSize: 32,
+          fontWeight: FontWeight.bold,
+          letterSpacing: -0.5,
+          color: darkBg,
+        ),
+        bodyLarge: TextStyle(fontSize: 16, color: darkBg),
+        bodyMedium: TextStyle(fontSize: 14, color: Colors.blackDE),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: true,
+        iconTheme: IconThemeData(color: darkBg),
+      ),
+      cardTheme: CardTheme(
+        color: lightSurface,
+        elevation: 2,
+        shadowColor: Colors.black12,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryGreen,
+          foregroundColor: Colors.white,
+          minimumSize: const Size(double.infinity, 56),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 0,
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
 }
+
