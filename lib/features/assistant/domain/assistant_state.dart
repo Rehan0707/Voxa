@@ -39,6 +39,7 @@ class AssistantState {
     required this.settings,
     required this.history,
     this.errorMessage,
+    this.actionData,
   });
 
   factory AssistantState.initial() {
@@ -50,7 +51,7 @@ class AssistantState {
       mood: 'Neutral',
       suggestion: 'Try: "Plan a study break for me."',
       settings: AssistantSettings(
-        voiceId: 'Matthew',
+        voiceId: 'en-US-ken',
         locale: 'en-US',
       ),
       history: [],
@@ -66,6 +67,7 @@ class AssistantState {
   final AssistantSettings settings;
   final List<ConversationEntry> history;
   final String? errorMessage;
+  final Map<String, dynamic>? actionData;
 
   bool get isBusy =>
       phase == AssistantPhase.listening ||
@@ -82,7 +84,9 @@ class AssistantState {
     AssistantSettings? settings,
     List<ConversationEntry>? history,
     String? errorMessage,
+    Map<String, dynamic>? actionData,
     bool clearError = false,
+    bool clearActionData = false,
   }) {
     return AssistantState(
       phase: phase ?? this.phase,
@@ -94,6 +98,7 @@ class AssistantState {
       settings: settings ?? this.settings,
       history: history ?? this.history,
       errorMessage: clearError ? null : errorMessage ?? this.errorMessage,
+      actionData: clearActionData ? null : actionData ?? this.actionData,
     );
   }
 }

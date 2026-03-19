@@ -7,6 +7,7 @@ class ConversationEntry {
     required this.mood,
     required this.suggestion,
     required this.createdAt,
+    this.actionData,
   });
 
   final String id;
@@ -16,4 +17,10 @@ class ConversationEntry {
   final String mood;
   final String suggestion;
   final DateTime createdAt;
+  final Map<String, dynamic>? actionData;
+
+  Map<String, dynamic> toJson() => {
+        'transcript': transcript,
+        'response': response,
+      };
 }

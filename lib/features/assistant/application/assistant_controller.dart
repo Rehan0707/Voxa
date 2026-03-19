@@ -128,6 +128,7 @@ class AssistantController extends Notifier<AssistantState> {
       final aiReply = await _apiService.generateReply(
         transcript: transcript,
         locale: state.settings.locale,
+        history: state.history.take(5).map((e) => e.toJson()).toList(),
       );
 
       state = state.copyWith(
@@ -137,6 +138,8 @@ class AssistantController extends Notifier<AssistantState> {
         intent: aiReply.intent,
         mood: aiReply.mood,
         suggestion: aiReply.suggestion,
+        actionData: aiReply.actionData,
+        clearActionData: aiReply.actionData == null,
       );
 
       final tts = await _apiService.synthesizeSpeech(
@@ -153,6 +156,7 @@ class AssistantController extends Notifier<AssistantState> {
         mood: aiReply.mood,
         suggestion: aiReply.suggestion,
         createdAt: DateTime.now(),
+        actionData: aiReply.actionData,
       );
 
       state = state.copyWith(
@@ -161,6 +165,8 @@ class AssistantController extends Notifier<AssistantState> {
       );
 
       await _player.setUrl(tts.audioUrl);
+      // Ensure speaking phase is set before playing
+      await Future.delayed(const Duration(milliseconds: 100));
       await _player.play();
     } catch (error) {
       _setError(error);

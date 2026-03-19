@@ -9,10 +9,12 @@ class PulseMicButton extends StatefulWidget {
     super.key,
     required this.phase,
     required this.onPressed,
+    this.size = 160.0,
   });
 
   final AssistantPhase phase;
   final VoidCallback onPressed;
+  final double size;
 
   @override
   State<PulseMicButton> createState() => _PulseMicButtonState();
@@ -70,8 +72,8 @@ class _PulseMicButtonState extends State<PulseMicButton>
           );
         },
         child: Container(
-          width: 160,
-          height: 160,
+          width: widget.size,
+          height: widget.size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
@@ -87,7 +89,7 @@ class _PulseMicButtonState extends State<PulseMicButton>
           child: Icon(
             widget.phase == AssistantPhase.listening ? Icons.stop_rounded : Icons.mic,
             color: const Color(0xFF03131D),
-            size: 56,
+            size: widget.size * 0.35,
           ),
         ),
       ),

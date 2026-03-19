@@ -1,6 +1,20 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
+  static const primaryGreen = Color(0xFF10B981);
+  static const darkBg = Color(0xFF0F172A);
+
+  static ThemeData get lightTheme {
+    final base = ThemeData.light(useMaterial3: true);
+    return base.copyWith(
+      scaffoldBackgroundColor: Colors.white,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryGreen,
+        primary: primaryGreen,
+      ),
+    );
+  }
+
   static ThemeData get darkTheme {
     const background = Color(0xFF06080C);
     const surface = Color(0xFF121722);

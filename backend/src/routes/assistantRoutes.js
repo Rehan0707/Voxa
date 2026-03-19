@@ -1,7 +1,7 @@
 import express from 'express';
 import multer from 'multer';
 
-import { generateAssistantReply, transcribeAudio } from '../services/openaiService.js';
+import { generateAssistantReply, transcribeAudio } from '../services/geminiService.js';
 import { synthesizeSpeech } from '../services/murfService.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 
@@ -26,14 +26,14 @@ assistantRouter.post(
 assistantRouter.post(
   '/ai-response',
   asyncHandler(async (request, response) => {
-    const { transcript, locale } = request.body;
+    const { transcript, locale, history } = request.body;
 
     if (!transcript) {
       response.status(400).json({ error: 'Transcript is required.' });
       return;
     }
 
-    const reply = await generateAssistantReply({ transcript, locale });
+    const reply = await generateAssistantReply({ transcript, locale, history });
     response.json(reply);
   }),
 );

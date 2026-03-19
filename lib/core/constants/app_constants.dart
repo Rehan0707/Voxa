@@ -30,9 +30,9 @@ class LanguageOption {
 }
 
 const voiceOptions = <VoiceOption>[
-  VoiceOption(id: 'Matthew', label: 'Matthew', style: 'Conversation'),
-  VoiceOption(id: 'River', label: 'River', style: 'Conversation'),
-  VoiceOption(id: 'Amara', label: 'Amara', style: 'Conversation'),
+  VoiceOption(id: 'en-US-ken', label: 'Ken (Natural)', style: 'Conversation'),
+  VoiceOption(id: 'en-US-river', label: 'River (Natural)', style: 'Conversation'),
+  VoiceOption(id: 'en-US-amara', label: 'Amara (Natural)', style: 'Conversation'),
 ];
 
 const languageOptions = <LanguageOption>[

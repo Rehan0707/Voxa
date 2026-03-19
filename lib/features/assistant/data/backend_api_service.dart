@@ -10,12 +10,14 @@ class AiReplyPayload {
     required this.intent,
     required this.mood,
     required this.suggestion,
+    this.actionData,
   });
 
   final String response;
   final String intent;
   final String mood;
   final String suggestion;
+  final Map<String, dynamic>? actionData;
 
   factory AiReplyPayload.fromJson(Map<String, dynamic> json) {
     return AiReplyPayload(
@@ -23,6 +25,7 @@ class AiReplyPayload {
       intent: json['intent'] as String? ?? 'General',
       mood: json['mood'] as String? ?? 'Neutral',
       suggestion: json['suggestion'] as String? ?? 'Take the next best step.',
+      actionData: json['actionData'] as Map<String, dynamic>?,
     );
   }
 }
@@ -80,6 +83,7 @@ class BackendApiService {
   Future<AiReplyPayload> generateReply({
     required String transcript,
     required String locale,
+    List<Map<String, dynamic>> history = const [],
   }) async {
     final response = await _client.post(
       _uri('/ai-response'),
@@ -87,6 +91,7 @@ class BackendApiService {
       body: jsonEncode({
         'transcript': transcript,
         'locale': locale,
+        'history': history,
       }),
     );
 
